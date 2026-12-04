@@ -63,3 +63,47 @@ from generate_series(13, 18) as n,
      (values (' Pro Max', 1), (' Pro', 2), ('', 3)) as v(suf, o)
 where not (n = 18 and v.suf = '')  -- el iPhone 18 normal no existe
   and not exists (select 1 from productos);
+
+-- ==========================================================
+--  Seguridad extra: solo los ADMINISTRADORES pueden editar
+--  (el primer usuario que crees queda como administrador)
+-- ==========================================================
+create table if not exists public.administradores (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  creado timestamptz not null default now()
+);
+alter table public.administradores enable row level security;
+create policy "ver mi registro" on public.administradores for select to authenticated using (user_id = (select auth.uid()));
+
+create or replace function public.es_admin() returns boolean
+language sql stable security invoker set search_path = '' as $$
+  select exists (select 1 from public.administradores where user_id = (select auth.uid()));
+$$;
+
+drop policy "editar productos" on public.productos;
+drop policy "editar ajustes" on public.ajustes;
+create policy "admin inserta productos" on public.productos for insert to authenticated with check ((select public.es_admin()));
+create policy "admin cambia productos"  on public.productos for update to authenticated using ((select public.es_admin())) with check ((select public.es_admin()));
+create policy "admin borra productos"   on public.productos for delete to authenticated using ((select public.es_admin()));
+create policy "admin inserta ajustes"   on public.ajustes for insert to authenticated with check ((select public.es_admin()));
+create policy "admin cambia ajustes"    on public.ajustes for update to authenticated using ((select public.es_admin())) with check ((select public.es_admin()));
+
+drop policy "subir fotos" on storage.objects;
+drop policy "cambiar fotos" on storage.objects;
+drop policy "borrar fotos" on storage.objects;
+create policy "admin sube fotos"   on storage.objects for insert to authenticated with check (bucket_id = 'productos' and (select public.es_admin()));
+create policy "admin cambia fotos" on storage.objects for update to authenticated using (bucket_id = 'productos' and (select public.es_admin()));
+create policy "admin borra fotos"  on storage.objects for delete to authenticated using (bucket_id = 'productos' and (select public.es_admin()));
+
+create or replace function public.primer_admin() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if not exists (select 1 from public.administradores) then
+    insert into public.administradores (user_id) values (new.id);
+  end if;
+  return new;
+end;
+$$;
+revoke execute on function public.primer_admin() from public, anon, authenticated;
+create trigger primer_admin after insert on auth.users
+for each row execute function public.primer_admin();

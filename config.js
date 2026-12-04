@@ -4,8 +4,8 @@
 // ============================================
 window.IKAE_CONFIG = {
   // Supabase → Project Settings → API
-  SUPABASE_URL: "https://TU-PROYECTO.supabase.co",
-  SUPABASE_ANON_KEY: "TU-ANON-KEY",
+  SUPABASE_URL: "https://ayewjovdhqmrpchunkpb.supabase.co",
+  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF5ZXdqb3ZkaHFtcnBjaHVua3BiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzNzA0OTYsImV4cCI6MjExMTk0NjQ5Nn0.f6ZzXzYO0lEAwQmuzvBd2zea7WELM1RsYWIHdSXRFMA",
 
   // WhatsApp (código de país + número, sin + ni espacios)
   WHATSAPP: "59163561830",

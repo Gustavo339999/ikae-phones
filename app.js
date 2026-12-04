@@ -149,7 +149,6 @@
       .map((p) => {
         const conStock = p.stock !== undefined && p.stock !== null;
         const agotado = conStock && Number(p.stock) <= 0;
-        const ultimos = conStock && !agotado && Number(p.stock) <= 2;
         const msg = `Hola IkaePhones, me interesa el ${p.nombre}${p.detalle ? " (" + p.detalle + ")" : ""}. ¿Qué precio tiene?`;
         return `
         <article class="card reveal ${agotado ? "agotado-card" : ""}">
@@ -159,9 +158,7 @@
               return foto ? `<img src="${esc(foto)}" alt="${esc(p.nombre)}" loading="lazy">` : silueta(p);
             })()}
             ${p.estado ? `<span class="badge ${p.estado === "nuevo" ? "nuevo" : ""}">${p.estado === "nuevo" ? "Nuevo" : "Seminuevo"}</span>` : ""}
-            ${conStock ? `<span class="badge badge-stock ${agotado ? "agotado" : ultimos ? "ultimos" : ""}">
-              ${agotado ? "Agotado" : ultimos ? (Number(p.stock) === 1 ? "Última unidad" : "Últimas " + p.stock) : "Disponible"}
-            </span>` : ""}
+            ${agotado ? `<span class="badge badge-stock agotado">Agotado</span>` : ""}
           </div>
           <div class="card-body">
             <h3>${esc(p.nombre)}</h3>
