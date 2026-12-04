@@ -1,149 +1,207 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IkaePhones</title>
-
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IkaePhones · Celulares nuevos y seminuevos en Santa Cruz</title>
+  <meta name="description" content="iPhone 13 al iPhone 18 Pro Max, nuevos y seminuevos con garantía en Santa Cruz, Bolivia.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="iakeee.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-    <!-- NAVBAR -->
-    <nav>
-        <div class="logo-nav">📱 IkaePhones</div>
+  <!-- Barra superior: tipo de cambio -->
+  <div class="topbar">
+    <span class="topbar-dot"></span>
+    Dólar hoy: <strong id="tc-valor">—</strong> Bs
+    <span class="topbar-fuente" id="tc-fuente"></span>
+  </div>
 
-        <ul>
-            <li><a href="#inicio">Inicio</a></li>
-            <li><a href="#catalogo">Catálogo</a></li>
-            <li><a href="#redes">Redes</a></li>
-            <li><a href="#ubicacion">Ubicación</a></li>
-            <li><a href="#contacto">Contacto</a></li>
-        </ul>
-    </nav>
-
-    <!-- INICIO -->
-    <section id="inicio" class="hero">
-
-        <img src="iakeee.png" alt="IkaePhones">
-
-        <h1>IkaePhones</h1>
-
-        <p>
-            Venta de celulares nuevos y seminuevos con garantía y los mejores precios.
-        </p>
-
-    
-    </section>
-
-    <!-- CATALOGO -->
-    <section id="catalogo" class="card">
-
-        <h2>📱 Catálogo Oficial</h2>
-
-        <p class="catalogo-texto">
-            Consulta todos nuestros modelos disponibles.
-        </p>
-
-        <a href="https://wa.me/c/59163561830"
-           target="_blank"
-           class="btn-catalogo">
-            Abrir Catálogo
-        </a>
-
-        <div id="listaProductos"></div>
-
-    </section>
-
-    <!-- REDES -->
-    <section id="redes" class="card">
-
-        <h2>🌐 Redes Sociales</h2>
-
-        <div class="redes">
-
-            <a href="https://www.instagram.com/ikae_phones?igsh=MTlnYTY4dXd5ODJjNg=="
-               target="_blank">
-                📸 Instagram
-            </a>
-
-            <a href="https://www.tiktok.com/@ikaephones?_r=1&_t=ZS-96pmUJqGACX"
-               target="_blank">
-                🎵 TikTok
-            </a>
-
-        </div>
-
-    </section>
-
-    <!-- UBICACION -->
-    <section id="ubicacion" class="card">
-
-        <h2>📍 Nuestra Ubicación</h2>
-
-        <p class="ubicacion-texto">
-            Encuéntranos en Santa Cruz, Bolivia.
-        </p>
-
-        <div class="galeria-ubicacion">
-
-            <img src="ubi.png" alt="Ubicación">
-
-            <img src="ubica.png" alt="Ubicación">
-
-            <img src="ubicacion.png" alt="Ubicación">
-
-        </div>
-
-        <a href="https://maps.app.goo.gl/jHs8kvBKfj2KGmT48?g_st=iw"
-           target="_blank"
-           class="btn-mapa">
-            📍 Abrir en Google Maps
-        </a>
-
-    </section>
-
-    <!-- CONTACTO -->
-    <section id="contacto" class="card">
-
-        <h2>💬 Contacto</h2>
-
-        <p class="telefono">
-            📞 63561830
-        </p>
-
-        <p>
-            📍 Santa Cruz, Bolivia
-        </p>
-
-        <br>
-
-
-        <br><br>
-
-        <button id="btnWhatsapp">
-            Consultar por WhatsApp
-        </button>
-
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-        © 2025 IkaePhones - Todos los derechos reservados.
-    </footer>
-
-    <!-- WHATSAPP FLOTANTE -->
-    <a href="https://wa.me/59163561830"
-       class="whatsapp-float"
-       target="_blank">
-        💬
+  <!-- Navegación -->
+  <header class="nav" id="nav">
+    <a href="#inicio" class="nav-logo">
+      <img src="iakeee.png" alt="IkaePhones">
+      <span>Ikae<em>Phones</em></span>
     </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+      <span></span><span></span>
+    </button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#porque">Garantía</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a href="#contacto">Contacto</a>
+      <a class="nav-cta" data-wa href="#">WhatsApp</a>
+    </nav>
+  </header>
 
-    <!-- SUPABASE -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="hero-glow"></div>
+    <div class="hero-content reveal">
+      <p class="eyebrow">Santa Cruz · Bolivia</p>
+      <h1>No te conformes con<br><em>cualquier experiencia.</em></h1>
+      <div class="hero-actions">
+        <a href="#catalogo" class="btn btn-gold">Ver catálogo</a>
+        <a href="#" data-wa class="btn btn-ghost">Consultar por WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-logo reveal">
+      <img src="iakeee.png" alt="Logo IkaePhones">
+    </div>
+  </section>
 
-    <script src="supabase.js"></script>
-    <script src="app.js"></script>
+  <!-- Catálogo -->
+  <section class="section" id="catalogo">
+    <div class="section-head reveal">
+      <p class="eyebrow">Disponibles ahora</p>
+      <h2>Catálogo</h2>
+    </div>
 
+    <div class="filtros reveal" id="filtros">
+      <button class="chip activo" data-filtro="todos">Todos</button>
+      <button class="chip" data-filtro="18">iPhone 18</button>
+      <button class="chip" data-filtro="17">iPhone 17</button>
+      <button class="chip" data-filtro="16">iPhone 16</button>
+      <button class="chip" data-filtro="15">iPhone 15</button>
+      <button class="chip" data-filtro="14">iPhone 14</button>
+      <button class="chip" data-filtro="13">iPhone 13</button>
+    </div>
+
+    <div class="grid" id="productos">
+      <!-- Se llena desde Supabase -->
+      <div class="card skeleton"></div>
+      <div class="card skeleton"></div>
+      <div class="card skeleton"></div>
+    </div>
+    <p class="vacio" id="vacio" hidden>Pronto tendremos nuevos equipos. Escríbenos y te avisamos.</p>
+  </section>
+
+  <!-- Por qué nosotros -->
+  <section class="section section-alt" id="porque">
+    <div class="section-head reveal">
+      <p class="eyebrow">Compra tranquilo</p>
+      <h2>¿Por qué IkaePhones?</h2>
+    </div>
+    <div class="beneficios">
+      <div class="beneficio reveal">
+        <span class="beneficio-icono">✦</span>
+        <h3>Garantía real</h3>
+        <p>Todos los equipos salen probados y con garantía por escrito.</p>
+      </div>
+      <div class="beneficio reveal">
+        <span class="beneficio-icono">✦</span>
+        <h3>Atención directa</h3>
+        <p>Te respondemos por WhatsApp y te atendemos en tienda.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Redes -->
+  <section class="section redes reveal" id="redes">
+    <p class="eyebrow">Síguenos</p>
+    <div class="redes-links">
+      <a id="lnk-ig" target="_blank" rel="noopener" class="red">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="lleno"/></svg>
+        @ikae_phones
+      </a>
+      <a id="lnk-tt" target="_blank" rel="noopener" class="red">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.8 2.4 4.6 5 5"/></svg>
+        @ikaephones
+      </a>
+    </div>
+  </section>
+
+  <!-- Ubicación -->
+  <section class="section section-alt" id="ubicacion">
+    <div class="section-head reveal">
+      <p class="eyebrow">Visítanos</p>
+      <h2>Ubicación</h2>
+    </div>
+    <p class="direccion reveal">
+      <strong>Centro Comercial Norte</strong><br>
+      Pasillo 2 · Local N.º 40 · Lado interno<br>
+      Santa Cruz de la Sierra
+    </p>
+    <div class="mapa reveal">
+      <iframe id="mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de IkaePhones"></iframe>
+    </div>
+    <div class="centrado reveal">
+      <a id="lnk-maps" target="_blank" rel="noopener" class="btn btn-ghost">Abrir en Google Maps</a>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section class="section contacto reveal" id="contacto">
+    <h2>¿Buscas un modelo en especial?</h2>
+    <p>Escríbenos y te lo conseguimos.</p>
+    <a href="#" data-wa class="btn btn-wa">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4.1.1.1.7-.1 1.2Z"/></svg>
+      Escribir por WhatsApp
+    </a>
+    <p class="tel">📞 63561830 · Centro Comercial Norte, Pasillo 2, Local 40</p>
+  </section>
+
+  <footer class="footer">
+    <p>© <span id="anio"></span> IkaePhones · Santa Cruz, Bolivia</p>
+  </footer>
+
+  <!-- Personita de bienvenida -->
+  <div class="saludo" id="saludo" aria-live="polite">
+    <div class="saludo-globo">
+      <button class="saludo-cerrar" id="saludoCerrar" aria-label="Cerrar">×</button>
+      <strong>¡Hola! 👋</strong>
+      Bienvenido a <em>IkaePhones</em>
+    </div>
+    <svg class="saludo-persona" viewBox="0 0 120 150" aria-hidden="true">
+      <ellipse cx="60" cy="145" rx="34" ry="4.5" fill="rgba(0,0,0,.35)"/>
+      <!-- polera beige -->
+      <path d="M24 146c0-29 15-47 36-47s36 18 36 47z" fill="#f2f2f2"/>
+      <path d="M50 100q10 8 20 0" fill="none" stroke="#cfcfcf" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="68" cy="118" r="2.6" fill="#111"/>
+      <!-- brazo que saluda -->
+      <g class="brazo">
+        <path d="M86 114c8-10 12-22 14-36" fill="none" stroke="#f2f2f2" stroke-width="12" stroke-linecap="round"/>
+        <path d="M96 92c2-5 3-10 4-14" fill="none" stroke="#eac3a2" stroke-width="9" stroke-linecap="round"/>
+        <circle cx="100" cy="72" r="8" fill="#eac3a2"/>
+      </g>
+      <!-- brazo con iPhone negro -->
+      <path d="M34 114c-6 8-8 16-4 22" fill="none" stroke="#f2f2f2" stroke-width="12" stroke-linecap="round"/>
+      <rect x="19" y="116" width="15" height="25" rx="3.5" fill="#16161a" stroke="#3a3a40" stroke-width="1"/>
+      <rect x="21" y="118" width="6" height="6" rx="2" fill="#2b2b31"/>
+      <circle cx="31" cy="137" r="6" fill="#eac3a2"/>
+      <!-- cuello y cabeza -->
+      <rect x="53" y="84" width="14" height="14" rx="5" fill="#dcae8a"/>
+      <ellipse cx="60" cy="64" rx="22" ry="24" fill="#eac3a2"/>
+      <ellipse cx="38" cy="66" rx="3.5" ry="5" fill="#dcae8a"/>
+      <ellipse cx="82" cy="66" rx="3.5" ry="5" fill="#dcae8a"/>
+      <!-- pelo oscuro ondulado -->
+      <path d="M36 62c-4-14 2-28 14-32 4-6 14-8 21-4 8-1 15 5 16 13 3 6 2 15-1 22-2-7-5-12-9-14-3 3-9 4-14 2-4 3-10 3-14 1-4 3-8 7-9 12z" fill="#1d1612"/>
+      <path d="M44 34q6-5 12-1M60 30q7-4 13 1M70 38q6 0 9 5" fill="none" stroke="#3a2c23" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- lentes negros rectangulares -->
+      <rect x="41" y="58" width="16" height="11" rx="2.5" fill="rgba(255,255,255,.12)" stroke="#111" stroke-width="2.6"/>
+      <rect x="63" y="58" width="16" height="11" rx="2.5" fill="rgba(255,255,255,.12)" stroke="#111" stroke-width="2.6"/>
+      <path d="M57 62h6M41 61l-4-1M79 61l4-1" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="49" cy="64" r="2.2" fill="#1d1612"/>
+      <circle cx="71" cy="64" r="2.2" fill="#1d1612"/>
+      <!-- cejas y sonrisa -->
+      <path d="M43 54q6-3 12 0M65 54q6-3 12 0" fill="none" stroke="#1d1612" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M52 77q8 6 16 0" fill="none" stroke="#7a3b2a" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M54 78q6 3 12 0" fill="#fff" opacity=".85"/>
+    </svg>
+  </div>
+
+  <!-- Botón flotante WhatsApp -->
+  <a href="#" data-wa class="wa-flotante" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4.1.1.1.7-.1 1.2Z"/></svg>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
