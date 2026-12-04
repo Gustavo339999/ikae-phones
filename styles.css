@@ -150,6 +150,33 @@ button { font: inherit; cursor: pointer; }
 .link-boton img { position: absolute; left: 14px; width: 46px; height: 46px; border-radius: 50%; object-fit: cover; }
 .link-boton span { font-size: 18px; font-weight: 600; }
 
+/* ---------- Enlaces (lista con íconos) ---------- */
+.enlaces{max-width:520px;margin:0 auto;display:grid;gap:10px;text-align:left}
+
+.enlace{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:#0f0f10;border:1px solid #26262a;transition:background .2s,border-color .2s}
+
+.enlace:hover{background:#18181a;border-color:#3a3a40}
+
+.enlace.principal{background:#fff;color:#000;border-color:#fff}
+
+.enlace.principal:hover{background:#e9e9ec}
+
+.enlace .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#18181a;flex:none}
+
+.enlace.principal .ico{background:#000}
+
+.enlace svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.enlace svg.lleno{fill:#fff;stroke:none}
+
+.enlace b{font-weight:600;font-size:16px;display:block}
+
+.enlace small{color:#6e6e73;font-size:13px}
+
+.enlace.principal small{color:#555}
+
+.enlace .flecha{margin-left:auto;color:#6e6e73;font-size:20px}
+
 /* ---------- Secciones ---------- */
 .section { padding: 100px 6vw; }
 .section-alt { background: var(--negro-2); border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
