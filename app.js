@@ -53,9 +53,13 @@
   });
   document.getElementById("lnk-ig").href = C.INSTAGRAM;
   document.getElementById("lnk-tt").href = C.TIKTOK;
+  document.querySelectorAll("[data-ig]").forEach((a) => (a.href = C.INSTAGRAM));
+  document.querySelectorAll("[data-tt]").forEach((a) => (a.href = C.TIKTOK));
   const q = encodeURIComponent(C.MAPA_BUSQUEDA);
   document.getElementById("mapa").src = "https://maps.google.com/maps?q=" + q + "&z=16&output=embed";
-  document.getElementById("lnk-maps").href = C.MAPA_LINK || "https://www.google.com/maps/search/?api=1&query=" + q;
+  const linkMapa = C.MAPA_LINK || "https://www.google.com/maps/search/?api=1&query=" + q;
+  document.getElementById("lnk-maps").href = linkMapa;
+  document.querySelectorAll("[data-maps]").forEach((a) => (a.href = linkMapa));
   document.getElementById("anio").textContent = new Date().getFullYear();
 
   // ---------- Menú en celular ----------
