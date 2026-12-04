@@ -121,8 +121,10 @@
         if (ajustes && ajustes.tipo_cambio > 0) tipoCambio = Number(ajustes.tipo_cambio);
       }
     }
-    document.getElementById("tc-valor").textContent = fmt(tipoCambio, 2);
-    document.getElementById("tc-fuente").textContent = fuente;
+    const tcValor = document.getElementById("tc-valor");
+    const tcFuente = document.getElementById("tc-fuente");
+    if (tcValor) tcValor.textContent = fmt(tipoCambio, 2);
+    if (tcFuente) tcFuente.textContent = fuente;
   }
 
   // ---------- Productos ----------
