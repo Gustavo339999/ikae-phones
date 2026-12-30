@@ -1,0 +1,18 @@
+# Supabase gratis se pausa si pasa 7 días sin uso.
+# Esto lee un producto del catálogo cada 2 días para mantenerlo activo.
+# Para apagarlo: pestaña Actions de GitHub → "Mantener Supabase activo" → Disable workflow.
+name: Mantener Supabase activo
+on:
+  schedule:
+    - cron: "17 13 */2 * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar el catálogo
+        env:
+          ANON: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF5ZXdqb3ZkaHFtcnBjaHVua3BiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzNzA0OTYsImV4cCI6MjExMTk0NjQ5Nn0.f6ZzXzYO0lEAwQmuzvBd2zea7WELM1RsYWIHdSXRFMA
+        run: |
+          curl -fsS "https://ayewjovdhqmrpchunkpb.supabase.co/rest/v1/productos?select=id&limit=1" \
+            -H "apikey: $ANON" -H "Authorization: Bearer $ANON"
