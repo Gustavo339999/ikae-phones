@@ -102,8 +102,10 @@
   async function cargarTipoCambio() {
     let ajustes = null;
     if (supa) {
-      const { data } = await supa.from("ajustes").select("*").eq("id", 1).maybeSingle();
-      ajustes = data;
+      try {
+        const { data } = await conTiempo(supa.from("ajustes").select("*").eq("id", 1).maybeSingle(), 4000);
+        ajustes = data;
+      } catch {}
     }
     let fuente = "";
     if (ajustes && ajustes.modo === "manual" && ajustes.tipo_cambio > 0) {
@@ -128,18 +130,24 @@
   }
 
   // ---------- Productos ----------
+  // Si Supabase tarda o falla, se muestra la lista fija para que el catálogo nunca quede vacío
+  const conTiempo = (promesa, ms) =>
+    Promise.race([promesa, new Promise((_, no) => setTimeout(() => no(new Error("tiempo")), ms))]);
+  const listaFija = () => MODELOS.map((nombre, i) => ({ id: i + 1, nombre, orden: i + 1 }));
+
   async function cargarProductos() {
+    productos = listaFija();
     if (supa) {
-      const { data, error } = await supa
-        .from("productos")
-        .select("*")
-        .eq("visible", true)
-        .order("orden", { ascending: true })
-        .order("creado", { ascending: false });
-      if (!error) productos = data || [];
-    } else {
-      // Lista base mientras no conectes Supabase
-      productos = MODELOS.map((nombre, i) => ({ id: i + 1, nombre, orden: i + 1 }));
+      try {
+        const { data, error } = await conTiempo(
+          supa.from("productos").select("*").eq("visible", true)
+            .order("orden", { ascending: true }).order("creado", { ascending: false }),
+          6000
+        );
+        if (!error && data && data.length) productos = data;
+      } catch (e) {
+        console.warn("Catálogo: usando la lista fija", e);
+      }
     }
     pintar();
   }
