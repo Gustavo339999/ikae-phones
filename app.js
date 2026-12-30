@@ -183,7 +183,8 @@
     observar();
   }
 
-  document.getElementById("filtros").addEventListener("click", (e) => {
+  const filtrosEl = document.getElementById("filtros");
+  if (filtrosEl) filtrosEl.addEventListener("click", (e) => {
     const b = e.target.closest(".chip");
     if (!b) return;
     document.querySelectorAll(".chip").forEach((c) => c.classList.remove("activo"));
@@ -193,5 +194,6 @@
   });
 
   // Primero el tipo de cambio, luego productos
-  cargarTipoCambio().finally(cargarProductos);
+  // Sin catálogo en esta versión
+  if (document.getElementById("productos")) cargarTipoCambio().finally(cargarProductos);
 })();
