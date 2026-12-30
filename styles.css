@@ -358,3 +358,11 @@ button { font: inherit; cursor: pointer; }
   .saludo-persona { width: 84px; height: 105px; }
   .saludo-globo { margin-bottom: 64px; font-size: 13px; max-width: 160px; }
 }
+
+/* ---------- Títulos de los enlaces ---------- */
+.enlaces-titulo {
+  font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.2;
+  text-align: left; max-width: 520px; width: 100%; margin: 0 auto 4px;
+}
+.enlaces + .enlaces-titulo { margin-top: 26px; }
+.links .enlaces { width: 100%; }
